@@ -1,0 +1,95 @@
+/* Contenu portail public — extensions du layout fiche politique */
+
+.obs-portal-content-edit__preview-image {
+  margin-top: 12px;
+  max-width: 320px;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--ope-border, #e2e8f0);
+  background: #f8fafc;
+  display: block;
+}
+
+.obs-portal-content-edit__upload-status {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--ope-muted, #64748b);
+}
+
+.obs-portal-content-edit__grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .obs-portal-content-edit__grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.obs-portal-content-edit__loading {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--ope-muted, #64748b);
+  font-size: 0.9rem;
+}
+
+.obs-policy-edit__layout--single {
+  grid-template-columns: 1fr;
+}
+
+.portal-link-select__custom-input {
+  margin-top: 10px;
+}
+
+.ppc-button-rows {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ppc-button-row {
+  border: 1px solid var(--ope-border, #e2e8f0);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fafbfc;
+}
+
+.ppc-button-row__title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #006c52;
+  margin-bottom: 12px;
+}
+
+.ppc-button-row__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.ppc-button-row__fields .ind-field {
+  margin: 0;
+  min-width: 0;
+}
+
+.ppc-button-row__fields .portal-link-select--compact .ind-field-help {
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+
+.obs-policy-edit__strategy-card .obs-icon-picker {
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .ppc-button-row__fields {
+    grid-template-columns: 1fr;
+  }
+}

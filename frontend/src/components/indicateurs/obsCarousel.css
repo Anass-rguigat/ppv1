@@ -1,0 +1,236 @@
+/* Carousel observatoire — navigation premium (KPI, documents) */
+
+.obs-carousel {
+  --obs-c-accent: #006c52;
+  --obs-c-accent-soft: #d4efe9;
+  --obs-c-gold: #c9a03d;
+  --obs-c-ink: #0d1f1a;
+  --obs-c-muted: #5a7268;
+  --obs-c-surface: #f6f8fa;
+  --obs-c-border: #dfe8e5;
+  --obs-c-shadow: 0 4px 20px rgba(0, 42, 30, 0.08);
+  position: relative;
+}
+
+.obs-carousel__viewport {
+  overflow: hidden;
+}
+
+.obs-carousel__slide {
+  animation: obs-carousel-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes obs-carousel-enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.obs-carousel__controls {
+  padding: 14px 20px 18px;
+  background: linear-gradient(180deg, transparent 0%, var(--obs-c-surface) 40%);
+  border-top: 1px solid var(--obs-c-border);
+}
+
+.obs-carousel__progress-track {
+  height: 3px;
+  border-radius: 100px;
+  background: rgba(0, 108, 82, 0.12);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.obs-carousel__progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00402f 0%, var(--obs-c-accent) 50%, #33b593 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.obs-carousel__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.obs-carousel__arrow {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #fff;
+  color: var(--obs-c-accent);
+  box-shadow: 0 2px 8px rgba(0, 42, 30, 0.1), 0 0 0 1px var(--obs-c-border);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.obs-carousel__arrow .mat {
+  font-size: 22px;
+}
+
+.obs-carousel__arrow:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--obs-c-accent);
+  color: #fff;
+  box-shadow: var(--obs-c-shadow);
+}
+
+.obs-carousel__arrow:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+.obs-carousel__arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+  background: var(--obs-c-surface);
+  color: var(--obs-c-muted);
+}
+
+.obs-carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.obs-carousel__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 100px;
+  background: rgba(0, 108, 82, 0.22);
+  cursor: pointer;
+  transition:
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    transform 0.2s ease;
+}
+
+.obs-carousel__dot:hover {
+  background: rgba(0, 108, 82, 0.45);
+  transform: scale(1.1);
+}
+
+.obs-carousel__dot.is-active {
+  width: 28px;
+  background: linear-gradient(90deg, var(--obs-c-accent), #009974);
+  box-shadow: 0 0 0 2px var(--obs-c-accent-soft);
+}
+
+.obs-carousel__counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  min-width: 3.2rem;
+  justify-content: center;
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--obs-c-muted);
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--obs-c-border);
+}
+
+.obs-carousel__counter-current {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--obs-c-ink);
+}
+
+.obs-carousel__counter-sep {
+  opacity: 0.45;
+  margin: 0 1px;
+}
+
+/* Variante sur fond sombre (hero KPI si besoin) */
+.obs-carousel--dark .obs-carousel__controls {
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.15) 100%);
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.obs-carousel--dark .obs-carousel__progress-track {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.obs-carousel--dark .obs-carousel__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  color: #a8e0d4;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.obs-carousel--dark .obs-carousel__arrow:hover:not(:disabled) {
+  background: var(--obs-c-gold);
+  color: var(--obs-c-ink);
+}
+
+.obs-carousel--dark .obs-carousel__counter {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.obs-carousel--dark .obs-carousel__counter-current {
+  color: #fff;
+}
+
+.obs-carousel--dark .obs-carousel__dot {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.obs-carousel--dark .obs-carousel__dot.is-active {
+  background: linear-gradient(90deg, var(--obs-c-gold), #e8c46a);
+  box-shadow: 0 0 0 2px rgba(201, 160, 61, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obs-carousel__slide {
+    animation: none;
+  }
+  .obs-carousel__progress-fill,
+  .obs-carousel__dot,
+  .obs-carousel__arrow {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .obs-carousel__toolbar {
+    gap: 8px;
+  }
+
+  .obs-carousel__counter {
+    order: -1;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .obs-carousel__dots {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .obs-carousel__arrow {
+    width: 36px;
+    height: 36px;
+  }
+}

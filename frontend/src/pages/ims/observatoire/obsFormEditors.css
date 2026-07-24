@@ -1,0 +1,377 @@
+/* Éditeurs KPI & graphiques — layout aligné fiche politique */
+
+.obs-form-editor {
+  --ofe-accent: #006c52;
+  --ofe-accent-soft: #ebf8f4;
+  --ofe-border: #e2e8f0;
+  --ofe-ink: #0f172a;
+  --ofe-muted: #64748b;
+  --ofe-radius: 12px;
+  --ofe-label: 0.78rem;
+}
+
+.obs-form-editor__head {
+  margin-bottom: 16px;
+}
+
+.obs-form-editor__title {
+  margin: 0 0 4px;
+  font-family: "Sora", "Inter", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ofe-ink);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.obs-form-editor__lead {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ofe-muted);
+  line-height: 1.55;
+  max-width: 58ch;
+}
+
+.obs-form-editor__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.obs-form-card {
+  border: 1px solid var(--ofe-border);
+  border-radius: var(--ofe-radius);
+  background: #fff;
+  overflow: hidden;
+}
+
+.obs-form-card__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+}
+
+.obs-form-card__toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.obs-form-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ofe-accent);
+}
+
+.obs-form-card__badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ofe-accent);
+}
+
+.obs-form-card__delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff;
+  color: #b91c1c;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.obs-form-card__delete:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.obs-form-card__delete:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.obs-form-card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.obs-form-field label {
+  display: block;
+  font-size: var(--ofe-label);
+  font-weight: 600;
+  color: var(--ofe-muted);
+  margin-bottom: 6px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.obs-form-field input,
+.obs-form-field select,
+.obs-form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ofe-border);
+  background: #f8fafc;
+  font-size: 0.88rem;
+  color: var(--ofe-ink);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.obs-form-field input:focus,
+.obs-form-field select:focus,
+.obs-form-field textarea:focus {
+  border-color: var(--ofe-accent);
+  background: #fff;
+}
+
+.obs-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+@media (max-width: 640px) {
+  .obs-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.obs-form-divider {
+  height: 1px;
+  background: #f1f5f9;
+  margin: 0;
+}
+
+/* Toggle année variable (KPI) */
+.obs-kpi-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--ofe-border);
+  border-radius: 10px;
+  background: #fafbfc;
+  cursor: pointer;
+  user-select: none;
+}
+
+.obs-kpi-toggle:has(.obs-kpi-toggle__input:checked) {
+  border-color: #b8e6d8;
+  background: var(--ofe-accent-soft);
+}
+
+.obs-kpi-toggle__input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--ofe-accent);
+  cursor: pointer;
+}
+
+.obs-kpi-toggle__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.obs-kpi-toggle__text strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ofe-ink);
+}
+
+.obs-kpi-toggle__text span {
+  font-size: 0.78rem;
+  color: var(--ofe-muted);
+  line-height: 1.4;
+}
+
+/* Lignes valeurs par année */
+.obs-kpi-year-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.obs-kpi-year-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 1fr 40px;
+  gap: 10px;
+  align-items: end;
+  padding: 12px;
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+@media (max-width: 768px) {
+  .obs-kpi-year-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .obs-kpi-year-row .obs-kpi-year-row__del {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+.obs-kpi-year-row__del {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 2px;
+}
+
+.obs-kpi-year-row__del .ind-btn {
+  padding: 8px;
+}
+
+/* Points de données (graphiques) */
+.obs-ind-points {
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fafbfc;
+}
+
+.obs-ind-points__head,
+.obs-ind-point-row {
+  display: grid;
+  grid-template-columns: 1fr 140px 44px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.obs-ind-points__head {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ofe-muted);
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--ofe-border);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.obs-ind-point-row {
+  border-bottom: 1px solid #f1f5f9;
+  background: #fff;
+}
+
+.obs-ind-point-row:last-child {
+  border-bottom: none;
+}
+
+.obs-ind-point-row input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ofe-border);
+  background: #f8fafc;
+  font-size: 0.86rem;
+}
+
+.obs-ind-point-row input:focus {
+  border-color: var(--ofe-accent);
+  background: #fff;
+  outline: none;
+}
+
+.obs-ind-point-row__del {
+  display: flex;
+  justify-content: center;
+}
+
+.obs-ind-point-row__del .ind-btn {
+  padding: 7px;
+}
+
+.obs-form-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.obs-form-card__actions-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.obs-form-editor__add {
+  margin-top: 14px;
+}
+
+.obs-form-editor__add .ind-btn-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Icône picker dans carte KPI */
+.obs-form-card .obs-icon-picker .ind-label-block {
+  font-size: var(--ofe-label);
+  font-weight: 600;
+  color: var(--ofe-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.obs-ind-preview-hint {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px dashed #e2e8f0;
+  font-size: 0.78rem;
+  color: var(--ofe-muted);
+  line-height: 1.45;
+}
+
+.obs-form-color {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.obs-form-color input[type="color"] {
+  width: 44px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--ofe-border);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.obs-form-color input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}

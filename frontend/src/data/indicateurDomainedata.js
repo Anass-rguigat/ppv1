@@ -1,0 +1,310 @@
+// indicateurDomaineData.js
+// Data extracted from indicateurs-domaine.html
+// Replace with API calls in production
+
+const LEGACY_DOMAINS = {
+    'capital-humain': {
+      label: 'Capital Humain',
+      icon: 'people',
+      indicateurs: {
+        scolarisation: {
+          label: 'Taux de scolarisation supérieur',
+          icon: 'school',
+          domain: 'Capital Humain',
+          desc: "Proportion de la population en âge universitaire inscrite dans un établissement d'enseignement supérieur.",
+          kpi1: '35,1%',
+          kpi2: '38%',
+          gap: '−2,9 pts',
+          kpi3: '31%',
+          kpi4: '+6,2 pts',
+          badgeStatus: 'En progression',
+          badgeSource: 'HCP / Min. Éducation',
+          ctx: "Le taux de scolarisation dans l'enseignement supérieur au Maroc a connu une <strong>progression régulière</strong> depuis 2019. En 2024, ce taux atteint <strong>35,1%</strong>, dépassant la médiane régionale MENA (31%).<br><br>Des disparités persistent entre zones urbaines (42%) et rurales (18%).",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [28.9, 29.5, 30.1, 30.8, 31.4, 32.0, 32.8, 33.5, 34.2, 35.1],
+            color: '#006C52',
+          },
+          chart2: {
+            labels: ['Casa','Rabat','Tanger','Fès','Oriental','Marrakech','Souss','Béni Mellal','Drâa','Guelmim','Laâyoune','Dakhla'],
+            data: [42, 38, 35, 33, 29, 28, 25, 22, 19, 16, 14, 11],
+            color: '#008264',
+          },
+        },
+        'chomage-jeunes': {
+          label: 'Chômage des jeunes (18–24 ans)',
+          icon: 'work_off',
+          domain: 'Capital Humain',
+          desc: "Taux de chômage parmi la population active âgée de 18 à 24 ans, mesuré par l'enquête emploi nationale.",
+          kpi1: '21,2%',
+          kpi2: '18%',
+          gap: '+3,2 pts',
+          kpi3: '25%',
+          kpi4: '−1,8 pts',
+          badgeStatus: 'Critique',
+          badgeSource: 'HCP — Enquête Emploi',
+          ctx: "Le chômage des jeunes demeure une problématique structurelle. Malgré une légère amélioration (<strong>21,2% en 2024</strong> vs 23% en 2019), l'objectif de 18% à horizon 2026 reste hors de portée sans mesures ciblées.<br><br>Le programme <strong>Awrach</strong> a permis la création de 160 000 emplois temporaires en 2022–2023.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [24.1, 23.8, 23.5, 23.1, 22.9, 24.8, 23.1, 22.0, 21.8, 21.2],
+            color: '#C0392B',
+          },
+          chart2: {
+            labels: ['Casa','Rabat','Tanger','Fès','Oriental','Marrakech','Souss','Béni Mellal'],
+            data: [18, 20, 22, 24, 27, 25, 28, 31],
+            color: '#C0392B',
+          },
+        },
+        'couverture-amo': {
+          label: 'Couverture AMO',
+          icon: 'health_and_safety',
+          domain: 'Capital Humain',
+          desc: "Proportion de la population bénéficiant d'une couverture par l'Assurance Maladie Obligatoire (AMO).",
+          kpi1: '65,2%',
+          kpi2: '80%',
+          gap: '−14,8 pts',
+          kpi3: '55%',
+          kpi4: '+18 pts',
+          badgeStatus: 'En progression',
+          badgeSource: 'CNSS / CNOPS',
+          ctx: "La couverture AMO a connu une <strong>accélération notable</strong> depuis le lancement de l'AMO-Tadamon en 2021. En 2024, <strong>65,2%</strong> de la population est couverte, contre 47% en 2020. L'objectif de 80% d'ici 2026 nécessite l'intégration du secteur informel.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [32, 35, 38, 41, 44, 47, 52, 57, 61.7, 65.2],
+            color: '#006C52',
+          },
+          chart2: {
+            labels: ['Casa','Rabat','Tanger','Fès','Oriental','Marrakech','Souss','Béni Mellal'],
+            data: [78, 75, 68, 62, 55, 58, 52, 45],
+            color: '#009974',
+          },
+        },
+      },
+    },
+    sante: {
+      label: 'Santé Publique',
+      icon: 'health_and_safety',
+      indicateurs: {
+        medecins: {
+          label: 'Médecins pour 1 000 habitants',
+          icon: 'stethoscope',
+          domain: 'Santé Publique',
+          desc: "Densité médicale nationale exprimée en nombre de médecins (généralistes + spécialistes) pour 1 000 habitants.",
+          kpi1: '0,85',
+          kpi2: '1,10',
+          gap: '−0,25',
+          kpi3: '1,2',
+          kpi4: '+0,12',
+          badgeStatus: 'En cours',
+          badgeSource: 'Ministère de la Santé',
+          ctx: "La densité médicale au Maroc reste en deçà des recommandations de l'OMS (<strong>1 médecin / 1 000 hab.</strong>). En 2024, le ratio atteint <strong>0,85</strong>, avec de fortes disparités entre zones urbaines (1,4) et rurales (0,2).<br><br>Le plan de recrutement 2022–2026 prévoit 10 000 nouveaux médecins.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [0.62, 0.64, 0.67, 0.70, 0.73, 0.74, 0.76, 0.79, 0.82, 0.85],
+            color: '#1A5FA8',
+          },
+          chart2: {
+            labels: ['Casa','Rabat','Tanger','Fès','Oriental','Marrakech','Souss','Béni Mellal'],
+            data: [1.4, 1.5, 0.9, 0.8, 0.6, 0.7, 0.5, 0.4],
+            color: '#1A5FA8',
+          },
+        },
+        'esperance-vie': {
+          label: 'Espérance de vie à la naissance',
+          icon: 'favorite',
+          domain: 'Santé Publique',
+          desc: "Nombre moyen d'années qu'un nouveau-né devrait vivre selon les conditions de mortalité actuelles.",
+          kpi1: '77,4 ans',
+          kpi2: '78 ans',
+          gap: '−0,6 an',
+          kpi3: '74 ans',
+          kpi4: '+3,2 ans',
+          badgeStatus: 'En progression',
+          badgeSource: 'HCP / OMS',
+          ctx: "L'espérance de vie au Maroc a augmenté de <strong>3,2 ans en 10 ans</strong>, atteignant 77,4 ans en 2024. Cette progression reflète les améliorations du système de santé, de l'alimentation et de la couverture vaccinale.<br><br>La parité est atteinte : femmes 79,1 ans, hommes 75,7 ans.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [74.2, 74.6, 75.0, 75.4, 75.8, 75.5, 75.9, 76.4, 76.9, 77.4],
+            color: '#0D7A5A',
+          },
+          chart2: {
+            labels: ['Casa','Rabat','Tanger','Fès','Oriental','Marrakech','Souss','Béni Mellal'],
+            data: [79, 78, 77, 76, 74, 75, 73, 72],
+            color: '#33B593',
+          },
+        },
+      },
+    },
+    investissement: {
+      label: 'Investissement & Économie',
+      icon: 'trending_up',
+      indicateurs: {
+        ide: {
+          label: 'Investissements Directs Étrangers (IDE)',
+          icon: 'account_balance',
+          domain: 'Investissement & Économie',
+          desc: "Flux nets d'investissements directs étrangers entrants au Maroc, exprimés en milliards de dirhams.",
+          kpi1: '36 Md MAD',
+          kpi2: '50 Md MAD',
+          gap: '−14 Md',
+          kpi3: '28 Md',
+          kpi4: '+42%',
+          badgeStatus: 'En progression',
+          badgeSource: 'Office des Changes / BAM',
+          ctx: "Les IDE au Maroc ont atteint <strong>36 milliards MAD en 2024</strong>, un niveau record porté par les secteurs de l'automobile, des renouvelables et de l'offshoring. Le Maroc consolide sa position de 1er récepteur d'IDE en Afrique subsaharienne et du Nord.<br><br>L'Acte d'investissement 2023 a contribué à l'accélération des flux entrants.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [18, 17, 22, 24, 21, 17, 24, 28, 31, 36],
+            color: '#C9A03D',
+          },
+          chart2: {
+            labels: ['Auto / Aéro','Immobilier','Énergie','Tourisme','Finance','Offshoring','Agroalim.','Autres'],
+            data: [38, 22, 18, 8, 5, 4, 3, 2],
+            color: '#C9A03D',
+          },
+        },
+      },
+    },
+    energie: {
+      label: 'Énergie & Environnement',
+      icon: 'bolt',
+      indicateurs: {
+        renouvelables: {
+          label: 'Part des énergies renouvelables',
+          icon: 'solar_power',
+          domain: 'Énergie & Environnement',
+          desc: "Pourcentage de la capacité installée de production électrique issue de sources renouvelables (solaire, éolien, hydraulique).",
+          kpi1: '42%',
+          kpi2: '52%',
+          gap: '−10 pts',
+          kpi3: '28%',
+          kpi4: '+18 pts',
+          badgeStatus: 'En progression',
+          badgeSource: 'MASEN / ONEE',
+          ctx: "La transition énergétique au Maroc progresse à un rythme soutenu. La part des renouvelables dans la capacité installée atteint <strong>42% en 2024</strong>, contre 24% en 2015. Les projets NOOR (solaire) et Tarfaya/Jbel Khalladi (éolien) sont les moteurs de cette transformation.<br><br>Objectif Vision 2030 : <strong>52% de renouvelables</strong>.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [24, 26, 28, 30, 32, 34, 36, 38, 40, 42],
+            color: '#0D7A5A',
+          },
+          chart2: {
+            labels: ['Solaire CSP','Solaire PV','Éolien','Hydraulique','Biomasse','Autres'],
+            data: [18, 12, 38, 28, 2, 2],
+            color: '#33B593',
+          },
+        },
+      },
+    },
+    numerique: {
+      label: 'Transition Numérique',
+      icon: 'devices',
+      indicateurs: {
+        eGouv: {
+          label: 'Indice E-Gouvernement',
+          icon: 'computer',
+          domain: 'Transition Numérique',
+          desc: "Score composite mesurant la maturité numérique de l'administration publique marocaine.",
+          kpi1: '68/100',
+          kpi2: '75/100',
+          gap: '−7 pts',
+          kpi3: '61/100',
+          kpi4: '+12 pts',
+          badgeStatus: 'En progression',
+          badgeSource: 'DNUM / OCDE',
+          ctx: "Le Maroc améliore régulièrement son score e-gouvernement, passant de <strong>56/100 en 2019 à 68/100 en 2024</strong>. Le programme <strong>Digital Morocco 2030</strong> accélère la numérisation des services publics avec 180 services en ligne opérationnels.<br><br>Le délai moyen de traitement des demandes administratives a baissé de 40%.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [48, 50, 52, 54, 56, 59, 62, 64, 66, 68],
+            color: '#1A5FA8',
+          },
+          chart2: {
+            labels: ['Rabat','Casa','Tanger','Agadir','Fès','Meknès','Oujda','Marrakech'],
+            data: [82, 79, 72, 68, 64, 60, 58, 55],
+            color: '#1A5FA8',
+          },
+        },
+      },
+    },
+    social: {
+      label: 'Protection Sociale',
+      icon: 'shield',
+      indicateurs: {
+        ramed: {
+          label: 'Couverture RAMED / AMO-Tadamon',
+          icon: 'shield',
+          domain: 'Protection Sociale',
+          desc: "Part de la population en situation de précarité bénéficiant d'une couverture médicale publique.",
+          kpi1: '72%',
+          kpi2: '85%',
+          gap: '−13 pts',
+          kpi3: '60%',
+          kpi4: '+24 pts',
+          badgeStatus: 'En progression',
+          badgeSource: 'Min. Santé / CNOPS',
+          ctx: "La généralisation de la protection sociale est l'un des chantiers majeurs du règne de Sa Majesté. En 2024, <strong>72% des ménages précaires</strong> bénéficient d'une couverture médicale, grâce à la fusion RAMED–AMO-Tadamon.<br><br>La base de données sociale unifiée (BDU) couvre désormais 11 millions de ménages.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [48, 50, 52, 54, 56, 58, 60, 63, 68, 72],
+            color: '#005541',
+          },
+          chart2: {
+            labels: ['Casa','Rabat','Tanger','Fès','Oriental','Marrakech','Souss','Béni Mellal'],
+            data: [68, 75, 70, 72, 74, 69, 73, 78],
+            color: '#006C52',
+          },
+        },
+      },
+    },
+    agriculture: {
+      label: 'Agriculture & Ruralité',
+      icon: 'grass',
+      indicateurs: {
+        'pib-agri': {
+          label: 'PIB agricole / PIB national',
+          icon: 'grass',
+          domain: 'Agriculture & Ruralité',
+          desc: "Contribution du secteur agricole au Produit Intérieur Brut national, hors industries agro-alimentaires.",
+          kpi1: '13,2%',
+          kpi2: '11%',
+          gap: '+2,2 pts',
+          kpi3: '15%',
+          kpi4: '−1,8 pts',
+          badgeStatus: 'Stable',
+          badgeSource: 'HCP / Min. Agriculture',
+          ctx: "La contribution de l'agriculture au PIB reste structurellement importante (<strong>13,2% en 2024</strong>), bien qu'en légère baisse tendancielle. Le Plan Maroc Vert puis la Stratégie <strong>Génération Green 2020–2030</strong> visent une agriculture plus résiliente et à valeur ajoutée.<br><br>Les exportations agricoles ont atteint un record de 52 Md MAD en 2024.",
+          chart1: {
+            labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            data: [15.1, 14.8, 14.5, 14.2, 13.9, 14.3, 13.5, 13.2, 13.4, 13.2],
+            color: '#B45309',
+          },
+          chart2: {
+            labels: ['Souss-Massa','Béni Mellal','Fès-Meknès','Oriental','Drâa-Tafilalet','Tanger','Marrakech','Casa'],
+            data: [28, 24, 22, 18, 16, 12, 10, 8],
+            color: '#B45309',
+          },
+        },
+      },
+    },
+  };
+
+function cloneDomainWithLabel(domain, label, icon) {
+  return {
+    ...domain,
+    label,
+    icon,
+    indicateurs: Object.fromEntries(
+      Object.entries(domain?.indicateurs || {}).map(([key, indicator]) => [
+        key,
+        { ...indicator, domain: label },
+      ])
+    ),
+  };
+}
+
+export const DOMAINS = {
+  gouvernance: cloneDomainWithLabel(LEGACY_DOMAINS['capital-humain'], 'Gouvernance', 'account_balance'),
+  social: cloneDomainWithLabel(LEGACY_DOMAINS.social, 'Social', 'groups'),
+  technologie: cloneDomainWithLabel(LEGACY_DOMAINS.numerique, 'Technologie', 'devices'),
+  economie: cloneDomainWithLabel(LEGACY_DOMAINS.investissement, 'Economie', 'trending_up'),
+  environnement: cloneDomainWithLabel(LEGACY_DOMAINS.energie, 'Environnement', 'forest'),
+};

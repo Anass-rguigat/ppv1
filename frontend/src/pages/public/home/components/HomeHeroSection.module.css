@@ -1,0 +1,283 @@
+/* ── Wrapper — responsive height (matches image ratio on wide screens) ── */
+.heroWrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  min-height: 460px;
+  max-height: calc(100vh - 88px);
+  background: #ffffff;
+}
+
+/* ── Background image — fluid, fills hero, centered ── */
+.heroImg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: none;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.heroBottomFade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(72px, 9vw, 120px);
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 58%,
+    rgba(255, 255, 255, 0.82) 82%,
+    #ffffff 100%
+  );
+}
+
+/* ── Content body ────────────────────────────────── */
+.heroBody {
+  position: relative;
+  z-index: 10;
+  width: min(100%, 620px);
+  margin: 0;
+  padding: 72px clamp(24px, 6vw, 80px) 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ── Title ───────────────────────────────────────── */
+.heroTitle {
+  font-family: 'Sora', 'DM Sans', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #0a0a0a;
+  margin: 0 0 26px;
+}
+
+.titleLine {
+  display: block;
+  white-space: nowrap;
+}
+
+.titleAccent {
+  color: #06402b;
+}
+
+.titleSub {
+  font-size: 0.72em;
+  font-weight: 700;
+  color: #0a0a0a;
+  margin-top: 0.08em;
+}
+
+/* ── Subtitle ────────────────────────────────────── */
+.heroSub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: #0a0a0a;
+  max-width: 580px;
+  margin: 0 0 44px;
+  letter-spacing: 0.01em;
+}
+
+/* ── CTA row ─────────────────────────────────────── */
+.heroCta {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  max-width: none;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  border-radius: 9999px;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btnLabel {
+  white-space: nowrap;
+  line-height: 1.25;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btnPrimary {
+  color: #ffffff;
+  background: #00402f;
+  border: 1px solid #00402f;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  background: #006c52;
+  border-color: #006c52;
+}
+
+.btnSecondary {
+  color: #1d2d29;
+  background: #ffffff;
+  border: 1px solid #d8e2de;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.btnSecondary:hover {
+  transform: translateY(-2px);
+  border-color: #bcd3cc;
+  background: #f9fcfb;
+}
+
+.btnPrimary:focus-visible,
+.btnSecondary:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 3px;
+}
+
+.btnPrimary:active,
+.btnSecondary:active {
+  transform: translateY(0);
+}
+
+.btnIconSvg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 1280px) {
+  .heroWrap {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 960px) {
+  .heroWrap {
+    aspect-ratio: 4 / 3;
+    min-height: 520px;
+  }
+  .heroImg {
+    object-position: center center;
+  }
+  .heroBody {
+    width: min(100%, 560px);
+    padding: 64px 24px 56px;
+  }
+  .heroTitle {
+    font-size: clamp(1.75rem, 4.8vw, 2.55rem);
+  }
+  .titleLine {
+    white-space: normal;
+  }
+  .heroSub {
+    max-width: 620px;
+    margin-bottom: 34px;
+  }
+  .heroCta {
+    gap: 10px;
+  }
+  .btnPrimary,
+  .btnSecondary {
+    padding: 11px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .heroWrap {
+    aspect-ratio: 3 / 4;
+    min-height: 560px;
+    max-height: calc(100svh - 88px);
+  }
+  .heroImg {
+    object-position: center center;
+  }
+  .heroBody {
+    padding: 52px 18px 40px;
+  }
+  .heroTitle {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+    line-height: 1.16;
+  }
+  .heroSub {
+    font-size: 0.88rem;
+    line-height: 1.62;
+    margin-bottom: 28px;
+  }
+  .heroCta {
+    flex-flow: row nowrap;
+    gap: 10px;
+  }
+  .btnPrimary,
+  .btnSecondary {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .heroWrap {
+    aspect-ratio: auto;
+    min-height: 580px;
+  }
+  .heroBody {
+    padding: 46px 14px 34px;
+  }
+  .heroTitle {
+    font-size: clamp(1.28rem, 7.2vw, 1.68rem);
+  }
+  .titleLine {
+    white-space: normal;
+  }
+  .heroSub {
+    font-size: 0.84rem;
+    margin-bottom: 22px;
+  }
+  .btnPrimary,
+  .btnSecondary {
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    gap: 8px;
+  }
+}

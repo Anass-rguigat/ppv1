@@ -1,0 +1,48 @@
+.obs-risk-modal {
+  width: min(880px, 96vw);
+  max-height: min(92vh, 900px);
+}
+
+.obs-risk-modal .obs-ind-modal__desc {
+  display: none;
+}
+
+.obs-risk-modal__chart-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 20px 24px;
+  background: #f8fafc;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.obs-risk-preview-matrix {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.obs-risk-preview-matrix .risk-matrix-3d {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .obs-risk-modal {
+    width: 100%;
+  }
+
+  .obs-risk-modal__chart-body {
+    padding: 8px 10px 16px;
+  }
+
+  .obs-risk-preview-matrix {
+    max-width: 100%;
+  }
+
+  .obs-risk-preview-matrix .risk-matrix-3d {
+    padding: 48px 32px 80px !important;
+  }
+}

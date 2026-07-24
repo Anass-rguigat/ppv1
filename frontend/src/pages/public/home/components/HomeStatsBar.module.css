@@ -1,0 +1,104 @@
+.heroStack {
+  position: relative;
+  background: #ffffff;
+}
+
+.statsBridge {
+  position: relative;
+  z-index: 20;
+  margin-top: clamp(-52px, -6vw, -72px);
+  margin-bottom: clamp(8px, 1.5vw, 16px);
+  padding: 0 clamp(16px, 4vw, 48px);
+  display: flex;
+  justify-content: center;
+}
+
+.statsBar {
+  width: min(100%, 1120px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 24px);
+  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 3vw, 40px);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.statsItem {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.statsIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.statsValue {
+  font-family: 'Sora', 'DM Sans', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #00402f;
+}
+
+.statsLabel {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #4b4b4b;
+  max-width: 11em;
+}
+
+@media (max-width: 900px) {
+  .statsBar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px 12px;
+    padding: 22px 18px;
+  }
+
+  .statsItem:nth-child(1) { grid-column: 1 / 3; }
+  .statsItem:nth-child(2) { grid-column: 3 / 5; }
+  .statsItem:nth-child(3) { grid-column: 5 / 7; }
+  .statsItem:nth-child(4) { grid-column: 2 / 4; }
+  .statsItem:nth-child(5) { grid-column: 4 / 6; }
+}
+
+@media (max-width: 640px) {
+  .statsBridge {
+    margin-top: -44px;
+    margin-bottom: 12px;
+  }
+
+  .statsBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 16px;
+  }
+
+  .statsItem:nth-child(4),
+  .statsItem:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .statsItem:last-child {
+    grid-column: 1 / -1;
+    max-width: 220px;
+    justify-self: center;
+  }
+}
