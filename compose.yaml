@@ -1,0 +1,42 @@
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ppv1-mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: app2
+      MYSQL_USER: ppv1_user
+      MYSQL_PASSWORD: ppv1_password
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - ppv1_mysql_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot123456"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: ppv1-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6381:6379"
+    volumes:
+      - ppv1_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ppv1_mysql_data:
+  ppv1_redis_data:
